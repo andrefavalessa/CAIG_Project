@@ -4,10 +4,10 @@ function report = test_hybrid_accelerometer
     % Wang-derived inverse equations and bias correction are tested independently.
     % New hybrid-platform adaptation: use the actual common motion and offset clock
     % in place of the standalone Gaussian-motion simulator. No external tests run.
-    % Leitura guiada:
-    %   Testa algebra de franjas, estatisticas, posterior Kalman e rejeicao de entradas.
-    %   Nao recebe argumentos; usa fixtures locais e devolve report.
-    %   Inclui falha intencional de franja para garantir que a verdade nao repare escolhas erradas.
+    % Reading guide:
+    %   Tests fringe algebra, statistics, Kalman posterior and input rejection.
+    %   Accepts no arguments; uses local fixtures and returns report.
+    %   Includes an intentionally wrong fringe to ensure truth does not repair incorrect decisions.
 
     root = fileparts(mfilename('fullpath'));
     priorPath = path;

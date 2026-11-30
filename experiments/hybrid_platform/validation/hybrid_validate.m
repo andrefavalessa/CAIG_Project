@@ -1,9 +1,9 @@
 function v = hybrid_validate(r)
     %HYBRID_VALIDATE Truth is used here only after both measurement-only estimators.
-    % Leitura guiada:
-    %   Avalia fisica, interfaces, causalidade e erros apos a estimacao.
-    %   Recebe result incluindo verdade; devolve relatorio com verificacoes e metricas.
-    %   A verdade e permitida nesta avaliacao, mas nao deve retornar aos estimadores operacionais.
+    % Reading guide:
+    %   Evaluates physics, interfaces, causality and errors after estimation.
+    %   Accepts result including truth; returns checks and performance metrics.
+    %   Truth is allowed for evaluation here, but must not feed back into operational estimators.
 
     cfg = r.cfg;
     v.motion = hybrid_motionChecks(r.motion,cfg);
@@ -62,14 +62,14 @@ function v = hybrid_validate(r)
     assert(v.maximumInterpolationSupportPastAvailabilitySec < 1e-10);
     index = r.mapping.classicalTruthIndex;
 
-    % Alinhe a referencia verdadeira as mesmas epocas das solucoes de navegacao.
+    % Align reference truth to the same epochs as the navigation solutions.
     truthV = r.motion.velocityN(index,:);
     truthP = r.motion.positionN(index,:);
     for name = {'classical','fusion','idealSpecificForceBenchmark'}
         key = name{1};
         dv = r.navigation.(key).velocityN-truthV;
 
-        % Erro vetorial de posicao = estimativa menos verdade em ENU; a norma final nao e RMSE temporal.
+        % Position error = estimate minus ENU truth; the final norm is not time-history RMSE.
         dp = r.navigation.(key).positionN-truthP;
         v.navigation.(key).velocityRmseMps = sqrt(mean(dv.^2));
         v.navigation.(key).positionRmseM = sqrt(mean(dp.^2));

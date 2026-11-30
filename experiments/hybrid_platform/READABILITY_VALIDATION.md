@@ -4,7 +4,7 @@ Verified on 2026-11-29 with MATLAB R2025a Update 1.
 
 ## Changes
 
-All 39 MATLAB functions in this experiment now include Portuguese guided
+All 39 MATLAB functions in this experiment now include English guided
 comments describing their inputs, outputs, scientific role and interpretation
 boundaries. Additional comments identify stages of common-motion generation,
 sampling, Zhang calibration, Wang ambiguity resolution, bias correction and

@@ -1,9 +1,9 @@
 function files = hybrid_plot(r,out)
     %HYBRID_PLOT Eight integration figures; true injections are display-only.
-    % Leitura guiada:
-    %   Produz oito comparacoes graficas sem alterar os historicos calculados.
-    %   Recebe resultado/destino; devolve caminhos PNG/FIG e fecha figuras apos exportar.
-    %   A reducao de pontos vale apenas para exibicao; erros usam referencia verdadeira nas mesmas epocas.
+    % Reading guide:
+    %   Produces eight graphical comparisons without changing computed histories.
+    %   Accepts result/output directory; returns PNG/FIG paths and closes figures after export.
+    %   Thinning affects display only; errors use true reference values at matching epochs.
 
     cfg = r.cfg;
     t = r.motion.timeSec;

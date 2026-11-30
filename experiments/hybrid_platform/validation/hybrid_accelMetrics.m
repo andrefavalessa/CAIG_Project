@@ -4,10 +4,10 @@ function m = hybrid_accelMetrics(r)
     % Refactor: Names and error identifiers only; numerical operations preserved.
     % Hybrid adapter: scalar acceleration fields carry body specific force when used here.
     %HYBRID_ACCELMETRICS Truth-assisted evaluation only; never fed back to reconstruction.
-    % Leitura guiada:
-    %   Quantifica erro de forca, vies e escolhas de ambiguidade.
-    %   Recebe resultado escalar com verdade; devolve RMSE e contagens de erros.
-    %   O oraculo da fase ruidosa serve apenas para contar erros; nao corrige decisoes do resolvedor.
+    % Reading guide:
+    %   Measures force/bias error and ambiguity decisions.
+    %   Accepts scalar results with truth; returns RMSE and error counts.
+    %   The noisy-phase oracle only counts errors; it never repairs resolver decisions.
 
     idx = r.quantumIndex;
     t = r.truth.timeSec;

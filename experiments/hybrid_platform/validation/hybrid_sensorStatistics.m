@@ -4,10 +4,10 @@ function report = hybrid_sensorStatistics(cfg)
     % Refactor: Names and error identifiers only; numerical operations preserved.
     % Hybrid adapter: scalar acceleration fields carry body specific force when used here.
     %HYBRID_SENSORSTATISTICS Test the actual classical generator on a decorrelating grid.
-    % Leitura guiada:
-    %   Testa as estatisticas do gerador classico em uma grade descorrelacionante.
-    %   Recebe configuracao; devolve desvios, inovacoes, correlacao e verificacoes.
-    %   O intervalo tau reduz dependencia entre amostras no teste da variancia estacionaria.
+    % Reading guide:
+    %   Tests classical-generator statistics on a decorrelating grid.
+    %   Accepts configuration; returns deviations, innovations, correlation and checks.
+    %   The tau sampling interval reduces dependence in the stationary-variance test.
 
     stream = RandStream('mt19937ar', 'Seed', cfg.seed + 900000);
     count = cfg.monteCarlo.ambiguityTrials;

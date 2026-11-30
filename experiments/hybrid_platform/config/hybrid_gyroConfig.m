@@ -5,10 +5,10 @@ function cfg = hybrid_gyroConfig(caseName)
     %HYBRID_GYROCONFIG Fixed design choices; full parameter provenance in README.
     % The estimator receives cfg.inverse/cfg.filter only, never cfg.simulation.
 
-    % Leitura guiada:
-    %   Define parametros locais do ramo angular derivado de Zhang.
-    %   Recebe o nome do cenario; devolve sensores, inversao principal e prior de seis estados.
-    %   Injecoes e escolhas herdadas permanecem distintas dos argumentos usados pelo estimador.
+    % Reading guide:
+    %   Defines local parameters for the Zhang-derived angular branch.
+    %   Accepts the scenario name; returns sensor settings, principal inverse and six-state prior.
+    %   Simulation injections remain distinct from the arguments supplied to the estimator.
 
     cfg.caseName = caseName;
     cfg.durationSec = 600;  % Existing constant-speed/duration studies.

@@ -5,10 +5,10 @@ function [measurement,simulation] = hybrid_fog(tSec, omegaA, model, injection)
     %HYBRID_FOG One exact A-to-F rotation, then bias/noise in F.
 
     % Mounting misalignment is applied once as a finite frame rotation.
-    % Leitura guiada:
-    %   Simula uma montagem finita A->F, seguida de vies e ruido em F.
-    %   Recebe tempos, omega_A, modelo e injecoes; devolve timetable medido e diagnosticos.
-    %   imuSensor gera o ruido com semente propria; a montagem nao e aplicada uma segunda vez.
+    % Reading guide:
+    %   Simulates a finite A-to-F mounting rotation, followed by F-frame bias and noise.
+    %   Accepts times, omega_A, model and injections; returns measured timetable and diagnostics.
+    %   imuSensor uses its own seeded noise stream; mounting rotation is not applied twice.
 
     phi = injection.misalignmentRad;
     S = [0 -phi(3) phi(2);phi(3) 0 -phi(1);-phi(2) phi(1) 0];

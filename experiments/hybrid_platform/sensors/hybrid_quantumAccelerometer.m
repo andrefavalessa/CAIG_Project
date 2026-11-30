@@ -6,10 +6,10 @@ function [measurement, latent] = hybrid_quantumAccelerometer(t, acceleration, p,
     %HYBRID_QUANTUMACCELEROMETER Eqs. (2.1)-(2.2), with Eq. (3.2) acceleration-equivalent noise.
     % PROJECT forward realization: Gaussian acceleration noise BEFORE sine mapping.
     % No extra random draw occurs in reconstruction; this is not atom-count noise.
-    % Leitura guiada:
-    %   Converte forca especifica em fase e sinal quantico periodico.
-    %   Recebe tempos, forca verdadeira, parametros e RandStream; devolve sinal e diagnosticos.
-    %   O ruido gaussiano equivalente de forca entra antes do seno; nao e contagem atomica simulada.
+    % Reading guide:
+    %   Maps specific force to phase and a periodic quantum signal.
+    %   Accepts times, true force, parameters and RandStream; returns signal and diagnostics.
+    %   Gaussian force-equivalent noise enters before the sine; atom counts are not simulated.
 
     latent.trueAccelerationMps2 = acceleration;
     latent.truePhaseRad = p.scale * acceleration;

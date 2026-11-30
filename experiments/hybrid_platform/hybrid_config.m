@@ -1,9 +1,9 @@
 function cfg = hybrid_config
     %HYBRID_CONFIG Local validated parameters; new integration choices are marked.
-    % Leitura guiada:
-    %   Reune os parametros herdados e as escolhas da plataforma comum.
-    %   Devolve cfg com movimento, sensores, sementes, temporizacao e graficos.
-    %   A duracao comum sobrescreve a duracao Wang; metadados de Monte Carlo nao executam estudos.
+    % Reading guide:
+    %   Combines inherited parameters with common-platform choices.
+    %   Returns cfg with motion, sensors, seeds, timing and plotting settings.
+    %   The shared duration overrides the Wang duration; Monte Carlo metadata do not execute studies.
 
     priorPath = path;
     guard = onCleanup(@() path(priorPath));

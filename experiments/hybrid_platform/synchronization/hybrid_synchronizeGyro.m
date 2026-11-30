@@ -6,10 +6,10 @@ function synced = hybrid_synchronizeGyro(fog, caig, fogSampleSigma)
     % retime interpolates raw F-frame samples to the CAIG midpoint. A bracketing
     % sample may follow the midpoint only if it arrives by measurement availability.
 
-    % Leitura guiada:
-    %   Compara os giroscopios na mesma epoca fisica, respeitando disponibilidade.
-    %   Recebe timetables FOG/CAIG e ruido FOG; devolve observacoes e variancias sincronizadas.
-    %   Interpola na epoca efetiva e permite atualizar somente quando todo suporte ja esta disponivel.
+    % Reading guide:
+    %   Matches gyro observations at one physical epoch while respecting availability.
+    %   Accepts FOG/CAIG timetables and FOG noise; returns synchronized observations and variances.
+    %   Interpolates at effective time and allows updates only once all support samples are available.
 
     assert(istimetable(fog) && istimetable(caig), 'Timetables required.');
     tf = seconds(fog.Properties.RowTimes);

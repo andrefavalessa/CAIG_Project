@@ -5,10 +5,10 @@ function v = hybrid_validateGyro(cfg, fog, fogSim, probabilities, latent, caig, 
     %HYBRID_VALIDATEGYRO Post-estimation physics, timing and causal-interface checks.
     % Ground truth is permitted here, never in reconstruction/synchronization/KF.
 
-    % Leitura guiada:
-    %   Confere a cadeia angular, o ruido e a causalidade do filtro.
-    %   Recebe configuracao, observacoes, latentes e estimativas; devolve auditoria angular.
-    %   Intervencoes em probabilidades e dados futuros detectam atalhos indevidos e vazamento de verdade.
+    % Reading guide:
+    %   Checks the angular chain, noise and filter causality.
+    %   Accepts configuration, observations, latent data and estimates; returns an angular audit.
+    %   Probability and future-data interventions detect invalid shortcuts and truth leakage.
 
     v.caseName = cfg.caseName;
     v.matlabVersion = version;

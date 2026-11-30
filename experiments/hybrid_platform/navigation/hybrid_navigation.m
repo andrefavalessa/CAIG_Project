@@ -1,10 +1,10 @@
 function nav = hybrid_navigation(timeSec, specificForceA, C_N_from_A, gravityN, initial)
     %HYBRID_NAVIGATION Known-attitude aid: a_N=C_NA*f_A+g_N, then integrate.
     % No gyro estimate enters attitude. This is not a self-contained strapdown INS.
-    % Leitura guiada:
-    %   Transforma forca medida em aceleracao ENU e integra velocidade/posicao.
-    %   Recebe f_A, atitude conhecida, gravidade e condicoes iniciais; devolve historicos N.
-    %   Nao usa a atitude estimada por giroscopios; este experimento nao e um INS autonomo completo.
+    % Reading guide:
+    %   Transforms measured force into ENU acceleration and integrates velocity/position.
+    %   Accepts f_A, known attitude, gravity and initial conditions; returns N-frame histories.
+    %   Does not use gyro-estimated attitude; this experiment is not a complete autonomous INS.
 
     nav.accelerationN = hybrid_transform(specificForceA,C_N_from_A,'AtoN')+gravityN;
     nav.velocityN = zeros(size(specificForceA));

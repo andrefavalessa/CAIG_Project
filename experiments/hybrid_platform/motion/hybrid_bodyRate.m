@@ -3,10 +3,10 @@ function omegaARadPerSec = hybrid_bodyRate(timeSec, s)
     % Source: experiments/zhang_2019/motion/figrepro_motion.m
     % Refactor: Only active triaxial-sway branch retained; unused constant-speed branch and case argument removed.
     %HYBRID_BODYRATE Active sway body-rate mapping, rows in A.
-    % Leitura guiada:
-    %   Converte derivadas de Euler 3-2-1 em velocidade angular corporal.
-    %   Recebe tempos e parametros de oscilacao; devolve linhas [omega_x omega_y omega_z].
-    %   Preserva os acoplamentos de roll/pitch/yaw; derivadas de Euler nao sao taxas corporais.
+    % Reading guide:
+    %   Converts 3-2-1 Euler-angle derivatives into body angular rate.
+    %   Accepts times and sway parameters; returns rows [omega_x omega_y omega_z].
+    %   Preserves roll/pitch/yaw coupling; Euler-angle derivatives are not body rates.
 
     t = timeSec(:);
     % Existing level-2 waveform: exact 3-2-1 Euler-rate to body-rate mapping.

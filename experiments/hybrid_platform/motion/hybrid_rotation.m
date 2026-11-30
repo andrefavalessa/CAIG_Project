@@ -1,9 +1,9 @@
 function C_N_from_A = hybrid_rotation(attitudeRad)
     %HYBRID_ROTATION Right-handed active 3-2-1: C_NA=Rz(yaw)*Ry(pitch)*Rx(roll).
-    % Leitura guiada:
-    %   Monta a rotacao corporal A para navegacao N a partir dos angulos.
-    %   Recebe linhas [roll pitch yaw] em radianos; devolve matrizes 3x3xN.
-    %   Usa C_N_from_A=Rz(yaw)*Ry(pitch)*Rx(roll), com convencao de vetores coluna.
+    % Reading guide:
+    %   Builds the body-A to navigation-N rotation from Euler angles.
+    %   Accepts rows [roll pitch yaw] in radians; returns 3x3xN matrices.
+    %   Uses C_N_from_A=Rz(yaw)*Ry(pitch)*Rx(roll) with column-vector conventions.
 
     assert(size(attitudeRad,2) == 3);
     r = attitudeRad(:,1); p = attitudeRad(:,2); y = attitudeRad(:,3);

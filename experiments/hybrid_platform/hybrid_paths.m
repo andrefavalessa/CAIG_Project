@@ -1,9 +1,9 @@
 function hybrid_paths(root)
     %HYBRID_PATHS Add only this experiment's directories; caller restores its path.
-    % Leitura guiada:
-    %   Disponibiliza somente as funcoes deste experimento no caminho MATLAB.
-    %   Recebe a raiz de hybrid_platform; adiciona suas subpastas, sem acessar Zhang/Wang.
-    %   O chamador restaura o caminho anterior usando onCleanup.
+    % Reading guide:
+    %   Makes only this experiment available on the MATLAB path.
+    %   Accepts the hybrid_platform root and adds its subdirectories, without Zhang/Wang paths.
+    %   The caller restores the previous path through onCleanup.
 
     addpath(root);
     for folder = {'config','motion','sensors','reconstruction','synchronization', ...

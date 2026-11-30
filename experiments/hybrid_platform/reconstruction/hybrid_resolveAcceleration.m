@@ -4,21 +4,21 @@ function resolved = hybrid_resolveAcceleration(classicalAtEpoch, quantum, p, cla
     % Refactor: Names and error identifiers only; numerical operations preserved.
     % Hybrid adapter: scalar acceleration fields carry body specific force when used here.
     %HYBRID_RESOLVEACCELERATION Eqs. (3.3)-(3.4), observations only: no latent/truth arguments.
-    % Leitura guiada:
-    %   Escolhe sinal e inteiro da medida quantica usando a referencia classica.
-    %   Recebe observacoes coincidentes e parametros; devolve forca resolvida e diagnosticos ML.
-    %   A escolha usa apenas medidas; rotulos verdadeiros de franja aparecem somente na validacao.
+    % Reading guide:
+    %   Chooses quantum branch and integer using the classical reference.
+    %   Accepts coincident observations and parameters; returns resolved force and ML diagnostics.
+    %   Selection uses measurements only; true fringe labels appear exclusively in validation.
 
     assert(isequal(size(classicalAtEpoch), size(quantum.signal)));
     assert(p.phi0Rad == 0 && options.integerRadius >= 0 && ...
         options.integerRadius == round(options.integerRadius));
 
-    % Inversao principal do seno: ainda existem duas familias e infinitos inteiros.
+    % Principal sine inversion still leaves two families and infinitely many integers.
     alpha = asin(quantum.signal / p.atomCount);
     roughPlus = round((p.scale * classicalAtEpoch - alpha) / (2 * pi));
     roughMinus = round((p.scale * classicalAtEpoch + alpha) / (2 * pi) - 0.5);
 
-    % Busque na vizinhanca declarada de cada inteiro aproximado; nao use o rotulo verdadeiro.
+    % Search the declared neighborhood of each rough integer; never use the true label.
     offsets = -options.integerRadius:options.integerRadius;
     integer = [roughPlus + offsets, roughMinus + offsets];
     signBranch = repmat([ones(size(offsets)), -ones(size(offsets))], size(alpha, 1), 1);
@@ -29,7 +29,7 @@ function resolved = hybrid_resolveAcceleration(classicalAtEpoch, quantum, p, cla
     variance = classical.noiseStdMps2^2 + hybrid_shotStd(p)^2;
     logLikelihood = -(candidate - classicalAtEpoch).^2 / (2 * variance);
 
-    % Com variancia comum, maximizar a verossimilhanca seleciona o candidato mais proximo do classico.
+    % With common variance, maximum likelihood chooses the candidate nearest the classical reading.
     [best, column] = max(logLikelihood, [], 2);
     selected = sub2ind(size(candidate), (1:size(candidate, 1)).', column);
     resolved.accelerationMps2 = candidate(selected);

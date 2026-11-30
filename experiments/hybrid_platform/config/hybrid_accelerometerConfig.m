@@ -4,10 +4,10 @@ function cfg = hybrid_accelerometerConfig
     % Refactor: Names and error identifiers only; numerical operations preserved.
     % Hybrid adapter: scalar acceleration fields carry body specific force when used here.
     %HYBRID_ACCELEROMETERCONFIG Wang (2023), DOI 10.1017/S0373463322000637; see PROVENANCE.md.
-    % Leitura guiada:
-    %   Define parametros locais dos sensores e da fusao derivados de Wang.
-    %   Devolve taxas, ruido, vieses simulados, calibracao e prior do filtro linear.
-    %   Campos do estudo independente sao mantidos; hybrid_config seleciona o cenario hibrido ativo.
+    % Reading guide:
+    %   Defines local parameters for Wang-derived sensors and fusion.
+    %   Returns rates, noise, simulated biases, calibration and the linear-filter prior.
+    %   Standalone-study fields are retained; hybrid_config selects the active hybrid scenario.
 
     cfg.durationSec = 1000;                 % Section 4 / Figure 5.
     cfg.classical.rateHz = 200;              % Sections 3-4 / Figure 2.

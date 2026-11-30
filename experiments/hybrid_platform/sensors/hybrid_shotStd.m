@@ -4,10 +4,10 @@ function sigma = hybrid_shotStd(p)
     % Refactor: Names and error identifiers only; numerical operations preserved.
     % Hybrid adapter: scalar acceleration fields carry body specific force when used here.
     %HYBRID_SHOTSTD Keep the published formula/report discrepancy explicit.
-    % Leitura guiada:
-    %   Seleciona explicitamente a convencao de ruido quantico.
-    %   Recebe parametros quanticos; devolve desvio padrao equivalente em m/s^2.
-    %   Mantem separadas a formula de Wang e a alternativa numerica reportada no artigo.
+    % Reading guide:
+    %   Explicitly selects the quantum-noise convention.
+    %   Accepts quantum parameters; returns equivalent standard deviation in m/s^2.
+    %   Keeps the Wang formula separate from the alternative numerical value reported in the paper.
 
     switch p.shotNoiseMode
         case 'formula'

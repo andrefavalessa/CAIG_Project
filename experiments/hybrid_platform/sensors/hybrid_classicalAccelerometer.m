@@ -4,10 +4,10 @@ function [measurement, latent] = hybrid_classicalAccelerometer(t, acceleration, 
     % Refactor: Names and error identifiers only; numerical operations preserved.
     % Hybrid adapter: scalar acceleration fields carry body specific force when used here.
     %HYBRID_CLASSICALACCELEROMETER Eq. (3.6)-(3.7): a_c = a + constant bias + GM bias + noise.
-    % Leitura guiada:
-    %   Simula forca especifica com vies constante, vies correlacionado e ruido branco.
-    %   Recebe tempos, forca verdadeira, parametros e RandStream; devolve medida e erros latentes.
-    %   O processo Gauss-Markov inicia em regime estacionario; a ordem dos sorteios e preservada.
+    % Reading guide:
+    %   Simulates specific force with constant bias, correlated bias and white noise.
+    %   Accepts times, true force, parameters and RandStream; returns measurements and latent errors.
+    %   The Gauss-Markov process starts in stationarity; random-draw order is preserved.
 
     dt = t(2) - t(1);
     rho = exp(-dt / p.biasTimeConstantSec);

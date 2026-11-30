@@ -1,9 +1,9 @@
 function v = hybrid_motionChecks(motion, cfg)
     %HYBRID_MOTIONCHECKS Independent kinematic derivatives and frame identities.
-    % Leitura guiada:
-    %   Verifica a consistencia cinematica e as convencoes de referenciais.
-    %   Recebe movimento/cfg; compara derivadas, rotacoes e casos fisicos independentes.
-    %   Inclui apoio nivelado, inclinacao, queda livre e velocidade constante como testes de sinal.
+    % Reading guide:
+    %   Checks kinematic consistency and frame conventions.
+    %   Accepts motion/cfg; compares derivatives, rotations and independent physical cases.
+    %   Includes level support, tilt, free fall and constant velocity as sign-convention tests.
 
     dt = motion.timeSec(2)-motion.timeSec(1);
     inner = 2:numel(motion.timeSec)-1;

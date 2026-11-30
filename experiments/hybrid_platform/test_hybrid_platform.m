@@ -1,9 +1,9 @@
 function report = test_hybrid_platform
     %TEST_HYBRID_PLATFORM Independent frame, clock, ownership and failure tests.
-    % Leitura guiada:
-    %   Executa testes locais de movimento, interfaces, reproducibilidade e causalidade.
-    %   Nao recebe argumentos; devolve report e falha por assert quando uma propriedade quebra.
-    %   Inclui intervencoes na translacao/rotacao e chama somente testes locais de acelerometros.
+    % Reading guide:
+    %   Runs local motion, interface, reproducibility and causality tests.
+    %   Accepts no arguments; returns report and asserts when a checked property fails.
+    %   Includes translation/rotation interventions and calls only local accelerometer tests.
 
     root = fileparts(mfilename('fullpath'));
     priorPath = path;

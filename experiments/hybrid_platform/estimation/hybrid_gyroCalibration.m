@@ -10,10 +10,10 @@ function estimate = hybrid_gyroCalibration(synced, settings)
     % H=[skew(omega_A_rec),I]. Neither bias nor alignment is pre-corrected.
 
     % P is the state covariance; it is not an atomic transition probability.
-    % Leitura guiada:
-    %   Estima tres angulos de montagem e tres vieses FOG com o modelo Zhang.
-    %   Recebe medidas sincronizadas e prior; devolve estados, covariancias e sensibilidade.
-    %   H usa a taxa CAIG reconstruida; a aproximacao de pequeno angulo difere da rotacao finita simulada.
+    % Reading guide:
+    %   Estimates three mounting angles and three FOG biases using the Zhang model.
+    %   Accepts synchronized measurements and a prior; returns states, covariances and sensitivity.
+    %   H uses reconstructed CAIG rate; its small-angle approximation differs from the simulated finite rotation.
 
     n = height(synced);
     x = settings.initialState;

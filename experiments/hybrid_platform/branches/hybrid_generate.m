@@ -1,13 +1,13 @@
 function generated = hybrid_generate(motion, cfg)
     %HYBRID_GENERATE Sensor generation only; retain latent data in separate fields.
-    % Leitura guiada:
-    %   Gera observacoes dos quatro sensores a partir da mesma verdade.
-    %   Recebe movimento/cfg; devolve medidas, dados latentes e mapeamentos temporais.
-    %   Os dados latentes ficam separados; sementes locais nao alteram o gerador aleatorio global.
+    % Reading guide:
+    %   Generates all four sensor types from the same platform truth.
+    %   Accepts motion/cfg; returns observations, latent data and temporal mappings.
+    %   Latent data remain separate; local seeds do not change the global random stream.
 
     z = cfg.zhang;
 
-    % Monte relogios angulares: epoca efetiva e disponibilidade sao grandezas distintas.
+    % Build angular clocks: effective epoch and availability are distinct quantities.
     tFog = (0:1/z.fog.sampleRateHz:cfg.durationSec).';
     start = (0:1/z.caig.sampleRateHz:cfg.durationSec-1/z.caig.sampleRateHz).';
     effective = start+z.caig.Tsec;
@@ -16,7 +16,7 @@ function generated = hybrid_generate(motion, cfg)
     shots = timetable(seconds(available),effective,start,last,available, ...
         'VariableNames',{'EffectiveSec','FirstPulseSec','LastPulseSec','AvailableSec'});
 
-    % Selecione entradas fisicas na grade comum de 1 ms, sem extrapolar.
+    % Select physical inputs on the common 1 ms grid, without extrapolation.
     fogTruth = hybrid_sample(motion,tFog);
     caigTruth = hybrid_sample(motion,effective);
     [generated.gyro.fog,generated.gyro.fogSimulation] = ...
@@ -28,7 +28,7 @@ function generated = hybrid_generate(motion, cfg)
     generated.mapping.fogTruthIndex = fogTruth.truthIndex;
     generated.mapping.caigTruthIndex = caigTruth.truthIndex;
 
-    % Monte relogios lineares; o deslocamento quantico precisa coincidir com uma amostra classica.
+    % Build linear clocks; the quantum offset must coincide with a classical sample.
     tClassical = (0:1/cfg.wang.classical.rateHz:cfg.durationSec).';
     tQuantum = (cfg.quantumOffsetSec:1/cfg.wang.quantum.rateHz:cfg.durationSec).';
     classicalTruth = hybrid_sample(motion,tClassical);
@@ -39,7 +39,7 @@ function generated = hybrid_generate(motion, cfg)
     generated.mapping.quantumTruthIndex = quantumTruth.truthIndex;
     generated.quantumIndex = quantumIndex;
 
-    % Cada eixo usa um fluxo aleatorio local; latentes nao integram a interface medida.
+    % Each axis uses a local random stream; latent data are not part of the measurement interface.
     for axisIndex = 1:3
         stream = RandStream('mt19937ar','Seed',cfg.accelerometerSeeds(axisIndex));
         [axis.classical,axis.classicalLatent] = hybrid_classicalAccelerometer(tClassical, ...

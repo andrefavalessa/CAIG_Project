@@ -4,10 +4,10 @@ function nav = hybrid_integrate(t, acceleration, initial)
     % Refactor: Names and error identifiers only; numerical operations preserved.
     % Hybrid adapter: scalar acceleration fields carry body specific force when used here.
     %HYBRID_INTEGRATE Same cumulative trapezoidal rule for every 1D navigation path.
-    % Leitura guiada:
-    %   Integra numericamente um canal com a mesma regra para todas as solucoes.
-    %   Recebe tempos crescentes, aceleracao e condicoes iniciais; devolve velocidade e posicao.
-    %   Usa duas integrais trapezoidais cumulativas; posicao e relativa a condicao inicial.
+    % Reading guide:
+    %   Numerically integrates one channel using the same rule for all solutions.
+    %   Accepts increasing times, acceleration and initial conditions; returns velocity and position.
+    %   Uses two cumulative trapezoidal integrals; position is relative to the initial condition.
 
     assert(iscolumn(t) && isequal(size(t), size(acceleration)) && all(diff(t) > 0));
     nav.velocityMps = initial.velocityMps + cumtrapz(t, acceleration);

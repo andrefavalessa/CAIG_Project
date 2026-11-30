@@ -5,10 +5,10 @@ function acceleration = hybrid_accelerationCandidates(signal, signBranch, intege
     % Hybrid adapter: scalar acceleration fields carry body specific force when used here.
     %HYBRID_ACCELERATIONCANDIDATES Complete Eq. (3.1) at phi0=0, including both sine branches.
     % The publication's nonzero-phi0 inverse conventions are inconsistent; excluded.
-    % Leitura guiada:
-    %   Gera as duas familias de inversao do seno para inteiros fornecidos.
-    %   Recebe sinal, ramo +/-1, inteiro e calibracao; devolve candidatos de forca especifica.
-    %   O sinal do ramo nao e o sinal da forca; esta implementacao exige phi0=0.
+    % Reading guide:
+    %   Generates both sine-inverse families for supplied integers.
+    %   Accepts signal, branch +/-1, integer and calibration; returns specific-force candidates.
+    %   Branch sign is not force sign; this implementation requires phi0=0.
 
     assert(p.phi0Rad == 0, 'hybrid:PhaseConvention', 'This reproduction certifies phi0=0 only.');
     assert(all(abs(signal) <= p.atomCount, 'all'), 'hybrid:SignalRange', 'Signal outside [-N,N].');

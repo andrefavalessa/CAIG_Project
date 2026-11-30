@@ -1,9 +1,9 @@
 function motion = hybrid_motion(cfg)
     %HYBRID_MOTION One kinematically consistent deterministic platform in local ENU.
-    % Leitura guiada:
-    %   Constroi a verdade cinematica da plataforma no referencial ENU.
-    %   Recebe cfg; devolve posicao, velocidade, aceleracao, atitude, taxa e forca especifica.
-    %   A translacao e nova do hibrido; a oscilacao angular segue o cenario Zhang herdado.
+    % Reading guide:
+    %   Constructs kinematically consistent platform truth in local ENU.
+    %   Accepts cfg; returns position, velocity, acceleration, attitude, rate and specific force.
+    %   Translation is a new hybrid choice; angular sway follows the inherited Zhang scenario.
 
     t = (0:1/cfg.platform.rateHz:cfg.durationSec).';
     p = cfg.platform;
@@ -13,7 +13,7 @@ function motion = hybrid_motion(cfg)
     u = t*w + phase;
     motion.timeSec = t;
 
-    % Prescreva a aceleracao ENU. As duas expressoes seguintes sao suas integrais analiticas.
+    % Prescribe ENU acceleration. The next two expressions are its analytical integrals.
     motion.accelerationN = p.accelerationOffsetN + A.*sin(u);
     motion.velocityN = p.initialVelocityN + t*p.accelerationOffsetN + ...
         (A./w).*(cos(phase)-cos(u));
@@ -22,12 +22,12 @@ function motion = hybrid_motion(cfg)
         (A./w.^2).*(sin(u)-sin(phase));
     % Attitude and rate share exactly the existing Zhang 3-2-1 sway definition.
 
-    % A mesma atitude deve gerar tanto a taxa corporal quanto a projecao da forca.
+    % The same attitude must generate both body angular rate and force projection.
     s = cfg.zhang.simulation;
     motion.attitudeRad = s.swayAmplitudeRad.*sin(t*(2*pi./s.swayPeriodSec));
     motion.omegaA = hybrid_bodyRate(t,s);
 
-    % Converta aceleracao cinematica para a forca que um acelerometro corporal observaria.
+    % Convert kinematic acceleration to the force observed by a body-mounted accelerometer.
     [motion.specificForceA,motion.C_N_from_A] = ...
         hybrid_specificForce(motion.accelerationN,motion.attitudeRad,p.gravityN);
     motion.gravityN = p.gravityN;

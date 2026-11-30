@@ -1,9 +1,9 @@
 function result = hybrid_run(cfg,out)
     %HYBRID_RUN Independent integration experiment; never writes standalone outputs.
-    % Leitura guiada:
-    %   Organiza a execucao: configuracao, simulacao, validacao e exportacao.
-    %   Recebe cfg e pasta vazia opcionais; devolve result e grava MAT/JSON/PNG/FIG.
-    %   Os resultados vao para uma pasta nova; o caminho MATLAB e restaurado ao sair.
+    % Reading guide:
+    %   Orchestrates configuration, simulation, validation and export.
+    %   Accepts optional cfg and an empty output directory; returns result and saves MAT/JSON/PNG/FIG.
+    %   Outputs go to a new directory; the previous MATLAB path is restored on exit.
 
     root = fileparts(mfilename('fullpath'));
     priorPath = path;
@@ -25,13 +25,13 @@ function result = hybrid_run(cfg,out)
     end
     assert(cfg.quantumOffsetSec >= 0 && cfg.quantumOffsetSec < 1/cfg.wang.quantum.rateHz);
 
-    % Somente apos estimar: valide com a verdade, gere figuras e grave resultados.
+    % Only after estimation: validate against truth, plot and save results.
     result = hybrid_simulate(cfg);
     result.validation = hybrid_validate(result);
     result.outputDirectory = out;
     result.figureFiles = hybrid_plot(result,out);
 
-    % O MAT preserva os historicos completos; o JSON abaixo resume configuracao e validacao.
+    % The MAT preserves full histories; the JSON below summarizes configuration and validation.
     save(fullfile(out,'hybrid_results.mat'),'result','-v7.3');
     summary.matlabVersion = version;
     summary.configuration = cfg;

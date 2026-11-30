@@ -2,7 +2,7 @@
 
 ## Reading the MATLAB code
 
-The MATLAB functions include Portuguese guided comments describing inputs,
+The MATLAB functions include English guided comments describing inputs,
 outputs, frames, estimator boundaries and the purpose of each processing stage.
 Start with `run_hybrid_platform.m`, follow `hybrid_run.m`, and then read
 `hybrid_simulate.m` to see how the branches connect. Function bodies and control

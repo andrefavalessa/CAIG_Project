@@ -4,10 +4,10 @@ function v = hybrid_validateAccel(r)
     % Refactor: Names and error identifiers only; numerical operations preserved.
     % Hybrid adapter: scalar acceleration fields carry body specific force when used here.
     %HYBRID_VALIDATEACCEL Stages A-H, analytic checks and explicit failure diagnostics.
-    % Leitura guiada:
-    %   Executa verificacoes A-H da cadeia linear em um canal.
-    %   Recebe resultado escalar e verdade para avaliacao; devolve testes e metricas.
-    %   Integrais auxiliares de forca corporal sao testes de software, nao navegacao fisica em ENU.
+    % Reading guide:
+    %   Runs stage A-H checks on a scalar linear-processing channel.
+    %   Accepts scalar results and evaluation truth; returns checks and metrics.
+    %   Auxiliary body-force integrals are software tests, not physical ENU navigation.
 
     cfg = r.cfg;
     t = r.truth.timeSec;

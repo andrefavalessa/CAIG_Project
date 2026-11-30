@@ -6,10 +6,10 @@ function [measurement,latent] = hybrid_caig(shots, omegaA, p)
     % All vectors are in A. Quasi-static inputs are evaluated at the shot midpoint.
     % This is NOT an exact time-varying atom trajectory or sensitivity integral.
 
-    % Leitura guiada:
-    %   Simula fases de dois loops e probabilidades de tres geometrias virtuais.
-    %   Recebe tempos dos disparos, omega_A e parametros; devolve P1/P2 e dados latentes separados.
-    %   Mantem gravidade fixa em A, compensacao estatica e leitura ideal; nao inclui a nova translacao.
+    % Reading guide:
+    %   Simulates two-loop phases and probabilities for three virtual geometries.
+    %   Accepts shot times, omega_A and parameters; returns P1/P2 and separate latent data.
+    %   Retains fixed A-frame gravity, static compensation and ideal readout; omits the new translation.
 
     n = height(shots);
     T = p.Tsec;

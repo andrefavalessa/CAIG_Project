@@ -7,10 +7,10 @@ function estimate = hybrid_accelerometerBias(classical, quantumResolved, quantum
     % State [b_constant; b_GM], measurement z=a_c-a_q=[1 1]*x+noise.
     % F=diag(1,exp(-dt/tau)), Q=diag(0,sigma_GM^2*(1-exp(-2dt/tau))).
     % Wang cites Groves but does not publish these matrices or initialization.
-    % Leitura guiada:
-    %   Estima vies constante e Gauss-Markov de um acelerometro classico.
-    %   Recebe classico, quantico resolvido, indices e parametros; devolve vies e forca corrigida.
-    %   Atualiza nas epocas quanticas e propaga causalmente entre elas; nao remove todo ruido branco.
+    % Reading guide:
+    %   Estimates constant and Gauss-Markov bias of one classical accelerometer.
+    %   Accepts classical data, resolved quantum data, indices and settings; returns bias and corrected force.
+    %   Updates at quantum epochs and propagates causally between them; does not remove all white noise.
 
     t = classical.timeSec;
     x = cfg.filter.initialState;
@@ -24,7 +24,7 @@ function estimate = hybrid_accelerometerBias(classical, quantumResolved, quantum
     estimate.innovation = zeros(numel(quantumIndex), 1);
     lastTime = t(1);
 
-    % Atualize somente nas epocas quanticas; dt tambem contempla o primeiro disparo deslocado.
+    % Update only at quantum epochs; dt also accounts for the first offset shot.
     for k = 1:numel(quantumIndex)
         idx = quantumIndex(k);
         dt = t(idx) - lastTime;
@@ -34,7 +34,7 @@ function estimate = hybrid_accelerometerBias(classical, quantumResolved, quantum
         x = F * x;
         P = F * P * F.' + Q;
 
-        % A diferenca cancela aproximadamente a forca comum e observa a soma dos dois vieses.
+        % The difference approximately cancels common force and observes the sum of both biases.
         z = classical.accelerationMps2(idx) - quantumResolved.accelerationMps2(k);
         innovation = z - H * x;
         K = (P * H.') / (H * P * H.' + R);
@@ -59,7 +59,7 @@ function estimate = hybrid_accelerometerBias(classical, quantumResolved, quantum
         lastTime = t(idx);
     end
 
-    % A correcao subtrai vies estimado; o ruido branco classico permanece na saida.
+    % Subtract estimated bias; classical white noise remains in the corrected output.
     estimate.fusedAccelerationMps2 = classical.accelerationMps2 - estimate.biasMps2;
     estimate.measurementVariance = R;
 end

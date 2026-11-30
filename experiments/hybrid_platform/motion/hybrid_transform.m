@@ -1,9 +1,9 @@
 function out = hybrid_transform(vector, C_N_from_A, direction)
     %HYBRID_TRANSFORM Row-vector storage, column-vector rotation convention.
-    % Leitura guiada:
-    %   Transforma componentes entre A e N sem mudar o vetor fisico.
-    %   Recebe vetores em linhas, matrizes C_N_from_A e sentido AtoN/NtoA.
-    %   A multiplicacao equivalente em vetores coluna usa C ou sua transposta.
+    % Reading guide:
+    %   Transforms components between A and N without changing the physical vector.
+    %   Accepts row vectors, C_N_from_A matrices and the AtoN/NtoA direction.
+    %   The equivalent column-vector multiplication uses C or its transpose.
 
     assert(size(vector,2) == 3 && size(C_N_from_A,3) == size(vector,1));
     out = zeros(size(vector));

@@ -7,10 +7,10 @@ function caig = hybrid_reconstructCaig(probabilities, settings)
     % design-bounded operating assumption for BOTH loops, not a solved bootstrap.
     % No FOG, phase truth, angular truth, branch labels or injected state enters.
 
-    % Leitura guiada:
-    %   Reconstrui fase principal e taxa angular somente de P1/P2.
-    %   Recebe probabilidades e calibracao; devolve fases reconstruidas, taxa A e tempos.
-    %   O ramo [0,pi] e uma hipotese certificada, nao uma resolucao global de franjas.
+    % Reading guide:
+    %   Reconstructs principal phase and angular rate from P1/P2 only.
+    %   Accepts probabilities and calibration; returns reconstructed phases, A-frame rate and times.
+    %   The [0,pi] branch is a certified assumption, not global fringe resolution.
 
     assert(isequal(settings.assumedLoopIntervalRad, [0 pi]), 'Unsupported inverse branch.');
 

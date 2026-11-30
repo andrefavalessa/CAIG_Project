@@ -1,9 +1,9 @@
 function sampled = hybrid_sample(motion, timeSec)
     %HYBRID_SAMPLE Exact grid selection, with explicit rejection of unsupported times.
-    % Leitura guiada:
-    %   Seleciona a verdade exatamente nas epocas de um sensor.
-    %   Recebe a estrutura de movimento e tempos; devolve amostras e indices de origem.
-    %   Rejeita extrapolacao e tempos fora da grade; nao interpola nem modifica o movimento.
+    % Reading guide:
+    %   Selects truth exactly at sensor measurement epochs.
+    %   Accepts motion and times; returns sampled states and source indices.
+    %   Rejects extrapolation and off-grid times; does not interpolate or modify motion.
 
     timeSec = timeSec(:);
     dt = motion.timeSec(2)-motion.timeSec(1);

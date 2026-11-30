@@ -1,9 +1,9 @@
 function branch = hybrid_processAccel(classical, quantum, quantumIndex, settings)
     %HYBRID_PROCESSACCEL Three independent copies of the validated 1D Wang chain.
-    % Leitura guiada:
-    %   Resolve ambiguidade e corrige vies de um canal de forca especifica.
-    %   Recebe medidas classicas/quanticas, indices coincidentes e ajustes sem verdade.
-    %   Antes do primeiro disparo quantico, usa somente o prior propagado; depois aplica Wang.
+    % Reading guide:
+    %   Resolves ambiguity and corrects bias for one specific-force channel.
+    %   Accepts classical/quantum observations, coincident indices and truth-free settings.
+    %   Before the first quantum shot, uses only the propagated prior; then applies the Wang chain.
 
     branch.resolved = hybrid_resolveAcceleration(classical.accelerationMps2(quantumIndex),quantum, ...
         settings.quantum,settings.classical,settings.resolution);
